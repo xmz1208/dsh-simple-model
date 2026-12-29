@@ -178,6 +178,16 @@ State lives in `$DSH_HOME/simple-model` (default `~/.dsh/simple-model`):
 - Image / video generation models are not offered because llama.cpp cannot run them;
 - macOS arm64 is implemented with the bundled Metal runtime but was not tested on macOS hardware in this release; Intel Macs require a manually provided `llama-server`.
 
+## Related DSH plugins
+
+These plugins can be installed alongside `dsh-simple-model`:
+
+| Plugin | Stars | Description |
+| --- | --- | --- |
+| [dsh-drawai](https://github.com/fourzkw/dsh-drawai) | [![GitHub stars](https://img.shields.io/github/stars/fourzkw/dsh-drawai?style=flat-square&color=eab308)](https://github.com/fourzkw/dsh-drawai/stargazers) | AI-native visual creation workbench for DeepSeek Harness: draw, make motion graphics and edit video in one editable project; exports SVG, PNG, MP4 and Jianying drafts. |
+
+> Tip: start a local GGUF model with tool-calling support in `dsh-simple-model`, then select it in the model picker to use it with model-powered plugins such as DrawAI.
+
 ## Development
 
 ```console
