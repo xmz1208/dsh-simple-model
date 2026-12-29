@@ -263,16 +263,6 @@ Hugging Face 上需要登录或授权的模型，可设置环境变量 `HF_TOKEN
 - GPU offload 依赖平台后端（Windows/Linux 为 Vulkan，macOS 为 Metal）；后端不可用时自动回退 CPU；
 - macOS 真机未在当前 Windows 开发机上验证；代码使用跨平台 API 并携带 darwin-arm64 运行时包。
 
-## 联动！相关 DSH 插件
-
-以下插件可以与 `dsh-simple-model` 一起安装使用：
-
-| 插件 | Stars | 介绍 |
-| --- | --- | --- |
-| [dsh-drawai](https://github.com/fourzkw/dsh-drawai) | [![GitHub stars](https://img.shields.io/github/stars/fourzkw/dsh-drawai?style=flat-square&color=eab308)](https://github.com/fourzkw/dsh-drawai/stargazers) | DeepSeek Harness 的 AI 原生视觉创作工作台。与 AI 在同一份可编辑工程中绘图、制作 MG 动画、剪辑视频，支持 SVG、PNG、MP4 和剪映草稿导出。 |
-
-> 搭配建议：在 `dsh-simple-model` 中启动一个支持工具调用的本地 GGUF 模型后，到模型选择器里选择它，即可与 DrawAI 等需要模型能力的插件一起使用。
-
 ## 开发与验证
 
 ```console
