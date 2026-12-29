@@ -18,7 +18,7 @@
 A DeepSeek Harness plugin for importing, downloading, configuring and running local **GGUF** models with **llama.cpp**.
 
 - **Import model** entry in the composer model menu: drop a `.gguf` file into the box, or download one from the built-in browser;
-- **Simple Model** settings section: model management, automatic parameter selection, start console with live logs, and model downloads from **ModelScope** and **Hugging Face**;
+- **dsh-simple-model** settings section: model management, automatic parameter selection, start console with live logs, and model downloads from **ModelScope** and **Hugging Face**;
 - Only `.gguf` files runnable by llama.cpp are accepted or offered;
 - Started models appear in the model selector and work as normal chat models (streaming text, reasoning content, tool calls);
 - Bundled llama-server runtimes for Windows x64 (Vulkan), macOS arm64 (Metal), and Linux x64 (Vulkan);

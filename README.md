@@ -34,7 +34,7 @@ DeepSeek Harness（DSH）本地模型插件：在对话框右下角的模型选�
 <p align="center">
   <img src="docs/assets/readme/preview-models.svg" alt="模型管理与启动命令行" width="820">
 </p>
-<p align="center"><em>设置 → Simple Model → 模型管理：自动参数、启动命令行、实时日志与“已启动 / 启动失败”</em></p>
+<p align="center"><em>设置 → dsh-simple-model → 模型管理：自动参数、启动命令行、实时日志与“已启动 / 启动失败”</em></p>
 
 <p align="center">
   <img src="docs/assets/readme/preview-download.svg" alt="模型下载页面" width="820">
@@ -53,7 +53,7 @@ DeepSeek Harness（DSH）本地模型插件：在对话框右下角的模型选�
 ### 导入模型
 
 - 对话框右下角模型选择菜单 → **导入模型** → 把 `.gguf` 文件拖进方框，或点击选择文件；
-- 也可以在 **设置 → Simple Model → 模型管理** 顶部拖拽或点击添加；
+- 也可以在 **设置 → dsh-simple-model → 模型管理** 顶部拖拽或点击添加；
 - 上传显示进度；上传后自动解析 GGUF 元数据（架构、层数、上下文、量化、注意力头数等）；
 - 非 `.gguf` 后缀、空文件、无效 GGUF、磁盘空间不足都会返回明确原因并清理残留；
 - 支持从 ModelScope / Hugging Face 下载后自动导入，支持分片 GGUF。
@@ -140,14 +140,14 @@ dsh plugin --profile <profile> remove dsh-simple-model
 
 ### 第一步：导入或下载模型
 
-1. 进入 **设置 → Simple Model → 模型管理**，把 `.gguf` 拖入顶部方框；或
+1. 进入 **设置 → dsh-simple-model → 模型管理**，把 `.gguf` 拖入顶部方框；或
 2. 到 **模型下载** 页选择提供商、搜索或分类，打开详情后点击“下载并导入”；模型会自动出现在模型管理里。
 
 ### 第二步：启动模型
 
 1. 在模型卡片右侧点击 **启动**；
 2. 等待“启动命令行”窗口显示 **已启动**；如果显示 **启动失败**，下方会展示失败原因；
-3. 手动关闭窗口，回到对话框，右下角模型选择器里会出现该模型（分组 **Simple Model**）；
+3. 手动关闭窗口，回到对话框，右下角模型选择器里会出现该模型（分组 **dsh-simple-model**）；
 4. 选择后即可正常对话。不想用时回到模型管理点击 **关闭**。
 
 也可以从对话框模型选择菜单里的 **导入模型** 直接拖入 `.gguf`，上传完成后到设置里启动。

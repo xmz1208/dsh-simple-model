@@ -111,6 +111,16 @@ window.__ModuleLoader__.load({
       '.dsm-terminal-cmd{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:none;}',
       '.dsm-terminal-log{border-top-left-radius:0;border-top-right-radius:0;min-height:120px;}',
       '.dsm-label{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary);font-weight:500;}',
+      '.dsm-qr-img{display:block;max-width:min(320px,100%);max-height:60vh;margin:0 auto;border-radius:var(--dsw-radius-md);background:#ffffff;}',
+      '.dsm-support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}',
+      '@media (max-width:560px){.dsm-support-grid{grid-template-columns:minmax(0,1fr);}}',
+      '.dsm-support-card{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px;border:0.5px solid var(--dsw-alias-settings-card-stroke);background:var(--dsw-alias-settings-card-fill);border-radius:var(--dsw-radius-xl);cursor:pointer;font:inherit;color:inherit;text-align:center;}',
+      '.dsm-support-card:hover{background:var(--dsw-alias-interactive-bg-hover);border-color:var(--dsw-alias-border-l3);}',
+      '.dsm-support-card:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:1px;}',
+      '.dsm-support-name{font-size:13px;font-weight:500;}',
+      '.dsm-support-hint{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary);}',
+      '.dsm-support-badge{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:#ffffff;font-size:17px;font-weight:600;}',
+      '.dsm-footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:2px;}',
       '.dsm-menu-item{box-sizing:border-box;border-radius:var(--dsw-radius-md);width:auto;min-width:100%;height:34px;color:var(--dsw-alias-label-primary);cursor:pointer;text-align:left;background:0 0;border:none;outline:none;align-items:center;gap:6px;padding:0 8px;font-size:13px;line-height:20px;display:flex;}',
       '.dsm-menu-item:hover,.dsm-menu-item:focus-visible{background:var(--dsw-alias-interactive-bg-hover);}',
       '.dsm-menu-item:disabled{color:var(--dsw-alias-label-dimmed);cursor:default;}',
@@ -137,7 +147,7 @@ window.__ModuleLoader__.load({
     const CSS = CSS_LINES.join('\n')
 
     const DICT_ZH = {
-      nav: 'Simple Model',
+      nav: 'dsh-simple-model',
       'tab.models': '模型管理', 'tab.downloads': '模型下载',
       'common.loading': '加载中…', 'common.retry': '重试', 'common.close': '关闭', 'common.cancel': '取消',
       'common.save': '保存', 'common.saving': '保存中…', 'common.saved': '已保存', 'common.delete': '删除',
@@ -193,14 +203,20 @@ window.__ModuleLoader__.load({
       'downloads.usable': '可用约 {size}', 'downloads.detailLoading': '正在加载模型详情…', 'downloads.size': '大小 {size}',
       'cats.all': '全部', 'cats.code': '代码', 'cats.writing': '写文章', 'cats.chat': '对话', 'cats.reasoning': '推理',
       'cats.multimodal': '多模态', 'cats.translate': '翻译', 'cats.tools': '工具调用',
+      'support.title': '支持作者', 'support.subtitle': '如果这个插件对你有帮助，欢迎请作者喝杯咖啡，或到 GitHub 点个 Star。',
+      'support.wechat': '微信', 'support.alipay': '支付宝', 'support.github': 'GitHub 仓库',
+      'support.wechatHint': '点击查看微信收款码', 'support.alipayHint': '点击查看支付宝收款码',
+      'support.githubHint': '打开作者的 GitHub 仓库页面', 'support.qrWechat': '微信收款码', 'support.qrAlipay': '支付宝收款码',
+      'support.qrMissing': '作者暂未提供该收款码。', 'support.qrLoadFailed': '收款码图片加载失败。',
+      'support.githubMissing': '作者尚未配置 GitHub 仓库地址。', 'support.thanks': '感谢你的支持！',
       'menu.import': '导入模型', 'menu.paneTitle': '导入模型', 'menu.paneHint': '拖入 .gguf 文件到下方方框，或点击选择文件',
       'menu.paneNote': '仅支持 llama.cpp 可运行的 .gguf 模型。', 'menu.paneSuccess': '已导入：{name}',
-      'menu.paneSuccessHint': '可在 设置 → Simple Model 中启动和管理。', 'menu.close': '关闭',
+      'menu.paneSuccessHint': '可在 设置 → dsh-simple-model 中启动和管理。', 'menu.close': '关闭',
       'toast.device': '当前设备配置跑不动这个模型'
     }
 
     const DICT_EN = {
-      nav: 'Simple Model',
+      nav: 'dsh-simple-model',
       'tab.models': 'Models', 'tab.downloads': 'Downloads',
       'common.loading': 'Loading…', 'common.retry': 'Retry', 'common.close': 'Close', 'common.cancel': 'Cancel',
       'common.save': 'Save', 'common.saving': 'Saving…', 'common.saved': 'Saved', 'common.delete': 'Delete',
@@ -256,9 +272,15 @@ window.__ModuleLoader__.load({
       'downloads.usable': 'About {size} usable', 'downloads.detailLoading': 'Loading model details…', 'downloads.size': 'Size {size}',
       'cats.all': 'All', 'cats.code': 'Code', 'cats.writing': 'Writing', 'cats.chat': 'Chat', 'cats.reasoning': 'Reasoning',
       'cats.multimodal': 'Multimodal', 'cats.translate': 'Translation', 'cats.tools': 'Tool calling',
+      'support.title': 'Support the author', 'support.subtitle': 'If this plugin helps you, consider buying the author a coffee or starring the GitHub repository.',
+      'support.wechat': 'WeChat', 'support.alipay': 'Alipay', 'support.github': 'GitHub repository',
+      'support.wechatHint': 'Click to view the WeChat payment QR code', 'support.alipayHint': 'Click to view the Alipay payment QR code',
+      'support.githubHint': 'Open the author’s GitHub repository', 'support.qrWechat': 'WeChat payment QR code', 'support.qrAlipay': 'Alipay payment QR code',
+      'support.qrMissing': 'The author has not provided this payment QR code yet.', 'support.qrLoadFailed': 'Failed to load the QR image.',
+      'support.githubMissing': 'The author has not configured a GitHub repository URL yet.', 'support.thanks': 'Thank you for your support!',
       'menu.import': 'Import model', 'menu.paneTitle': 'Import model', 'menu.paneHint': 'Drop a .gguf file into the box below, or click to choose a file',
       'menu.paneNote': 'Only .gguf models runnable by llama.cpp are supported.', 'menu.paneSuccess': 'Imported: {name}',
-      'menu.paneSuccessHint': 'Start and manage it in Settings → Simple Model.', 'menu.close': 'Close',
+      'menu.paneSuccessHint': 'Start and manage it in Settings → dsh-simple-model.', 'menu.close': 'Close',
       'toast.device': '当前设备配置跑不动这个模型'
     }
 
@@ -284,7 +306,7 @@ window.__ModuleLoader__.load({
       try {
         res = await fetch(API_BASE + path, Object.assign({ credentials: 'same-origin' }, options || {}))
       } catch (cause) {
-        throw err('无法连接本地 Simple Model 服务')
+        throw err('无法连接本地 dsh-simple-model 服务')
       }
       let data = null
       const text = await res.text()
@@ -1059,6 +1081,44 @@ window.__ModuleLoader__.load({
         h(DownloadJobs, { jobs: props.data && props.data.downloads ? props.data.downloads : [], t: t, onRefresh: props.onRefresh, onGoModels: props.onGoModels }))
     }
 
+    function SupportDialog(props) {
+      const t = props.t
+      const support = props.support || {}
+      const [qr, setQr] = useState(null)
+      const [imgFailed, setImgFailed] = useState(false)
+      const [notice, setNotice] = useState(null)
+      const openQr = (kind) => {
+        const url = kind === 'wechat' ? support.wechatUrl : support.alipayUrl
+        if (!url) { setNotice(fmt(t, 'support.qrMissing')); return }
+        setImgFailed(false); setQr({ kind: kind, url: url })
+      }
+      const openGithub = () => {
+        if (!support.githubUrl) { setNotice(fmt(t, 'support.githubMissing')); return }
+        try { window.open(support.githubUrl, '_blank', 'noopener,noreferrer') } catch (e) { setNotice(fmt(t, 'support.githubMissing')) }
+      }
+      const card = (badgeText, badgeBg, title, hint, onClick) => h('button', { type: 'button', className: 'dsm-support-card', onClick: onClick },
+        h('span', { className: 'dsm-support-badge', style: { background: badgeBg } }, badgeText),
+        h('span', { className: 'dsm-support-name' }, title),
+        h('span', { className: 'dsm-support-hint' }, hint))
+      const title = qr ? (qr.kind === 'wechat' ? fmt(t, 'support.qrWechat') : fmt(t, 'support.qrAlipay')) : fmt(t, 'support.title')
+      return h(Modal, { title: title, onClose: props.onClose, closeLabel: fmt(t, 'common.close'), dismissOnBackdrop: true, small: true },
+        qr
+          ? h('div', { className: 'dsm-stack' },
+              imgFailed
+                ? h(Notice, { kind: 'error' }, fmt(t, 'support.qrLoadFailed'))
+                : h('img', { className: 'dsm-qr-img', src: qr.url, alt: title, onError: () => setImgFailed(true) }),
+              h('div', { className: 'dsm-row', style: { justifyContent: 'flex-end' } },
+                h(Button, { variant: 'ghost', onClick: () => { setQr(null); setImgFailed(false) } }, fmt(t, 'common.back'))))
+          : h('div', { className: 'dsm-stack' },
+              h('p', { className: 'dsm-subtitle', style: { margin: 0 } }, fmt(t, 'support.subtitle')),
+              notice ? h(Notice, { kind: 'warn' }, notice) : null,
+              h('div', { className: 'dsm-support-grid' },
+                card('微', '#07c160', fmt(t, 'support.wechat'), fmt(t, 'support.wechatHint'), () => openQr('wechat')),
+                card('支', '#1677ff', fmt(t, 'support.alipay'), fmt(t, 'support.alipayHint'), () => openQr('alipay')),
+                card('GH', '#24292f', fmt(t, 'support.github'), fmt(t, 'support.githubHint'), openGithub)),
+              h('div', { className: 'dsm-subtitle', style: { textAlign: 'center', margin: 0 } }, fmt(t, 'support.thanks'))))
+    }
+
     function SimpleModelIcon(props) {
       const size = props.size || 16
       return h('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.7, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' },
@@ -1073,6 +1133,7 @@ window.__ModuleLoader__.load({
       const [data, setData] = useState(null)
       const [error, setError] = useState(null)
       const [loading, setLoading] = useState(true)
+      const [supportOpen, setSupportOpen] = useState(false)
       const hasData = useRef(false)
 
       const refresh = useCallback(async () => {
@@ -1111,7 +1172,7 @@ window.__ModuleLoader__.load({
         h('style', null, CSS),
         h('div', { className: 'dsm-row' },
           h('div', { className: 'dsm-stack', style: { gap: '2px', minWidth: 0, flex: '1 1 auto' } },
-            h('h2', { className: 'dsm-title' }, 'Simple Model'),
+            h('h2', { className: 'dsm-title' }, 'dsh-simple-model'),
             h('p', { className: 'dsm-subtitle' }, fmt(t, 'models.subtitle'))),
           h(Button, { variant: 'ghost', small: true, onClick: refresh, 'aria-label': fmt(t, 'common.refresh') }, h(Icon, { name: 'refresh' }), fmt(t, 'common.refresh'))),
         h('div', { className: 'dsm-tabs', role: 'tablist' },
@@ -1122,7 +1183,10 @@ window.__ModuleLoader__.load({
           h(Notice, { kind: 'error' }, fmt(t, 'common.error') + ': ' + error),
           h('div', null, h(Button, { variant: 'primary', onClick: refresh }, fmt(t, 'common.retry')))) : null,
         data && tab === 'models' ? h(ModelsPage, { data: data, t: t, onRefresh: refresh }) : null,
-        data && tab === 'downloads' ? h(DownloadsPage, { data: data, t: t, onRefresh: refresh, onGoModels: () => setTab('models') }) : null)
+        data && tab === 'downloads' ? h(DownloadsPage, { data: data, t: t, onRefresh: refresh, onGoModels: () => setTab('models') }) : null,
+        data ? h('div', { className: 'dsm-footer' },
+          h(Button, { variant: 'ghost', small: true, onClick: () => setSupportOpen(true) }, fmt(t, 'support.title'))) : null,
+        supportOpen && data ? h(SupportDialog, { t: t, support: data.support || {}, onClose: () => setSupportOpen(false) }) : null)
     }
 
     function ImportModelOption(props) {

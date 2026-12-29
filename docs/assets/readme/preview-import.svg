@@ -10,14 +10,14 @@
     <text x="104" y="53" font-size="13" font-weight="600" fill="#334155">DeepSeek Harness · 对话</text>
     <rect x="56" y="84" width="420" height="46" rx="14" fill="#f1f5f9"/>
     <text x="72" y="103" font-size="11" fill="#475569">帮我在本地运行这个 GGUF 模型</text>
-    <text x="72" y="119" font-size="10" fill="#94a3b8">先把模型拖进右下角“导入模型”，再到 设置 → Simple Model 启动</text>
+    <text x="72" y="119" font-size="10" fill="#94a3b8">先把模型拖进右下角“导入模型”，再到 设置 → dsh-simple-model 启动</text>
     <rect x="56" y="146" width="420" height="44" rx="14" fill="#eff6ff"/>
     <text x="72" y="165" font-size="11" fill="#1e3a8a">已启动 SmolLM2 135M · 现在选择它即可对话</text>
-    <text x="72" y="181" font-size="10" fill="#60a5fa">Simple Model · llama-server 本地端口 63471</text>
+    <text x="72" y="181" font-size="10" fill="#60a5fa">dsh-simple-model · llama-server 本地端口 63471</text>
     <rect x="56" y="392" width="420" height="76" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
     <text x="76" y="420" font-size="11" fill="#94a3b8">给模型发送消息…</text>
     <rect x="76" y="438" width="190" height="22" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-    <text x="88" y="453" font-size="10" fill="#475569">Simple Model · SmolLM2 135M</text>
+    <text x="88" y="453" font-size="10" fill="#475569">dsh-simple-model · SmolLM2 135M</text>
     <path d="M252 445l4 5 4-5" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
     <rect x="440" y="430" width="26" height="26" rx="8" fill="#2563eb"/>
     <path d="M450 443h6M453 440v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
@@ -46,7 +46,7 @@
       <text x="20" y="240" font-size="10" fill="#94a3b8">仅支持 llama.cpp 可运行的 .gguf 模型。</text>
       <rect x="20" y="258" width="348" height="48" rx="10" fill="#f0fdf4" stroke="#86efac"/>
       <text x="38" y="279" font-size="11" font-weight="600" fill="#166534">✓ 已导入：SmolLM2-135M-Instruct</text>
-      <text x="38" y="295" font-size="10" fill="#15803d">可在 设置 → Simple Model 中启动和管理。</text>
+      <text x="38" y="295" font-size="10" fill="#15803d">可在 设置 → dsh-simple-model 中启动和管理。</text>
       <rect x="20" y="330" width="348" height="1" fill="#e2e8f0"/>
       <text x="20" y="362" font-size="11" fill="#64748b">其他后缀会被提示不支持，不会上传。</text>
       <rect x="286" y="348" width="82" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>

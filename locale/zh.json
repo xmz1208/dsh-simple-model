@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Simple Model 本地模型",
-    "description": "用 llama.cpp 导入、下载、配置并运行本地 GGUF 模型。在输入框模型菜单中增加“导入模型”，并在设置中增加 Simple Model 分栏：模型管理、参数自定义、实时启动命令行、ModelScope / Hugging Face 模型下载。"
+    "title": "dsh-simple-model",
+    "description": "用 llama.cpp 导入、下载、配置并运行本地 GGUF 模型。在输入框模型菜单中增加“导入模型”，并在设置中增加 dsh-simple-model 分栏：模型管理、参数自定义、实时启动命令行、ModelScope / Hugging Face 模型下载。"
   }
 }
