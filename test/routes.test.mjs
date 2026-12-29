@@ -43,9 +43,7 @@ test('host HTTP API: overview, upload validation, import, patch, logs and delete
     assert.equal(overview.ok, true)
     assert.equal(overview.models.length, 0)
     assert.ok(overview.system && overview.system.cpu)
-    assert.equal(overview.support.githubUrl, 'https://github.com/xmz1208/dsh-simple-model')
-    assert.equal(overview.support.wechatUrl, 'https://cdn.tuchuang.cloud/image/212939757871627.jpg')
-    assert.equal(overview.support.alipayUrl, 'https://cdn.tuchuang.cloud/image/595520886255364.jpg')
+    assert.equal(overview.support, undefined)
 
     const badExt = await fetch(base + '/api/import?filename=model.safetensors', { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: Buffer.from('x') })
     assert.equal(badExt.status, 415)

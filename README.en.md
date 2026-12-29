@@ -1,0 +1,111 @@
+<p align="center">
+  <img src="docs/assets/readme/header.svg" alt="dsh-simple-model" width="760">
+</p>
+
+<p align="center">
+  <a href="README.md">中文</a> | <strong>English</strong>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/dsh-simple-model"><img alt="npm" src="https://img.shields.io/npm/v/dsh-simple-model?style=flat-square&color=6c5ce7"></a>
+  <a href="https://www.npmjs.com/package/dsh-simple-model"><img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-simple-model?style=flat-square&color=4b6fff"></a>
+  <a href="https://github.com/xmz1208/dsh-simple-model/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/xmz1208/dsh-simple-model?style=flat-square&color=eab308"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-2f6f4f?style=flat-square"></a>
+</p>
+
+# dsh-simple-model
+
+A DeepSeek Harness plugin for importing, downloading, configuring and running local **GGUF** models with **llama.cpp**.
+
+- **Import model** entry in the composer model menu: drop a `.gguf` file into the box, or download one from the built-in browser;
+- **Simple Model** settings section: model management, automatic parameter selection, start console with live logs, and model downloads from **ModelScope** and **Hugging Face**;
+- Only `.gguf` files runnable by llama.cpp are accepted or offered;
+- Started models appear in the model selector and work as normal chat models (streaming text, reasoning content, tool calls);
+- Bundled llama-server runtimes for Windows x64 (Vulkan), macOS arm64 (Metal), and Linux x64 (Vulkan);
+- `llama-server` processes are stopped when the plugin unloads or Harness exits, and stale processes are cleaned on the next start.
+
+<p align="center">
+  <img src="docs/assets/readme/workflow.svg" alt="Workflow" width="820">
+</p>
+
+## Preview
+
+<p align="center">
+  <img src="docs/assets/readme/preview-models.svg" alt="Model management and start console" width="820">
+</p>
+
+<p align="center">
+  <img src="docs/assets/readme/preview-download.svg" alt="Model downloads" width="820">
+</p>
+
+<p align="center">
+  <img src="docs/assets/readme/preview-import.svg" alt="Import model pane in the model selector" width="820">
+</p>
+
+> Illustrations only; the actual UI follows the DSH theme and platform.
+
+## Install
+
+From the DSH **Plugins** page search for `dsh-simple-model`, or run:
+
+```console
+dsh plugin --profile <profile> add dsh-simple-model
+```
+
+Restart or hard-refresh the page after installing.
+
+## Auto parameters
+
+| Flag | Auto strategy |
+| --- | --- |
+| `--n-gpu-layers` | Fill VRAM when a usable GPU is available; 0 on CPU-only or when no acceleration backend is reported |
+| `--ctx-size` | Fit KV cache into available memory, choosing from 32768 down to 512 |
+| `--flash-attn` | `on` with a usable GPU, `auto` on CPU |
+| `--cache-type-k` / `--cache-type-v` | `q8_0` with GPU, `f16` on CPU |
+| `--batch-size` / `--ubatch-size` | 2048 / 512 by default; 1024 / 256 for small-memory or large-model cases |
+| `--parallel` | 1 |
+| `--threads` | Physical core count (fallback to half the logical cores, capped at 32) |
+
+Every flag can be overridden per model in **Model management → Parameters**; changes apply after restarting the model.
+
+## Model downloads
+
+- Switch provider between **ModelScope** and **Hugging Face**;
+- Search and category filters (All / Code / Writing / Chat / Reasoning / Multimodal / Translation / Tool calling);
+- Cards in 4 columns, at most 3 rows (12 cards) per page, with pagination;
+- Detail page with README, metadata, quantisation choice, and a device-fit check before downloading;
+  - when the device cannot run the selected model, the download is blocked with `当前设备配置跑不动这个模型`;
+- Progress and speed display, cancel support, automatic import after download;
+- Only `.gguf` files runnable by llama.cpp are listed; split GGUF shards are merged and `mmproj` files skipped.
+
+## Data and directories
+
+State lives in `$DSH_HOME/simple-model` (default `~/.dsh/simple-model`):
+
+- `state.json`: imported models, parameter overrides, download jobs;
+- `models/<id>/`: GGUF files;
+- `runtime.json`: running process records for stale-process cleanup;
+- `bin/`: optional manually placed `llama-server`.
+
+## Known limitations
+
+- Only GGUF models runnable by llama.cpp are supported;
+- `mmproj` vision projectors are not loaded;
+- Parameter changes need a model restart;
+- Image / video generation models are not offered because llama.cpp cannot run them;
+- macOS arm64 is implemented with the bundled Metal runtime but was not tested on macOS hardware in this release; Intel Macs require a manually provided `llama-server`.
+
+## Development
+
+```console
+npm install
+npm test
+npm run check
+npm pack --dry-run
+```
+
+See [docs/开发与验证.md](docs/开发与验证.md) and [docs/常见问题.md](docs/常见问题.md) (Chinese) for test details and FAQ.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -1,7 +1,7 @@
 {
   "name": "dsh-simple-model",
-  "version": "1.0.0",
-  "description": "Simple Model — import, download, configure and run local GGUF models with llama.cpp inside DeepSeek Harness. Adds an import entry to the model selector, a model management/download/support settings section, and a live model provider backed by llama-server.",
+  "version": "1.0.1",
+  "description": "Simple Model — import, download, configure and run local GGUF models with llama.cpp inside DeepSeek Harness. Adds an import entry to the model selector, a model management and download settings section, and a live model provider backed by llama-server.",
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -19,6 +19,8 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
+    "README.en.md",
+    "docs",
     "LICENSE"
   ],
   "scripts": {

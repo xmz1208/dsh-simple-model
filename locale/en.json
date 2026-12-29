@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Simple Model",
-    "description": "Import, download, configure and run local GGUF models with llama.cpp. Adds an Import model entry to the composer model menu, and a Simple Model settings section with model management, parameter overrides, a live start console, a model download browser for ModelScope and Hugging Face, and a support author page."
+    "description": "Import, download, configure and run local GGUF models with llama.cpp. Adds an Import model entry to the composer model menu, and a Simple Model settings section with model management, parameter overrides, a live start console, a model download browser for ModelScope and Hugging Face."
   }
 }

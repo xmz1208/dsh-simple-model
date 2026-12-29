@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="模型管理与启动命令行界面预览">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.12"/></filter>
+    <linearGradient id="av" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7df3"/><stop offset="1" stop-color="#7b5be6"/></linearGradient>
+    <linearGradient id="term" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#111c33"/></linearGradient>
+  </defs>
+  <rect width="1000" height="600" rx="24" fill="#eef2f7"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Microsoft YaHei,sans-serif">
+    <rect x="24" y="24" width="952" height="552" rx="18" fill="#ffffff" stroke="#e2e8f0" filter="url(#shadow)"/>
+    <circle cx="52" cy="48" r="5" fill="#f87171"/><circle cx="68" cy="48" r="5" fill="#fbbf24"/><circle cx="84" cy="48" r="5" fill="#34d399"/>
+    <text x="104" y="53" font-size="13" font-weight="600" fill="#334155">设置 · Simple Model</text>
+    <text x="48" y="96" font-size="18" font-weight="700" fill="#0f172a">Simple Model</text>
+    <text x="48" y="115" font-size="11" fill="#64748b">使用 llama.cpp 运行本地 GGUF 模型，启动参数会根据机器配置和模型信息自动调整。</text>
+    <rect x="788" y="82" width="150" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="863" y="100" text-anchor="middle" font-size="11" fill="#475569">↻ 刷新</text>
+    <line x1="40" y1="138" x2="960" y2="138" stroke="#e2e8f0"/>
+    <text x="52" y="162" font-size="13" font-weight="700" fill="#0f172a">模型管理</text>
+    <rect x="52" y="168" width="52" height="3" rx="1.5" fill="#2563eb"/>
+    <text x="132" y="162" font-size="13" fill="#64748b">模型下载</text>
+    <g font-size="10" fill="#475569">
+      <rect x="48" y="186" width="216" height="24" rx="12" fill="#f8fafc" stroke="#e2e8f0"/><text x="60" y="202">CPU · Intel i5-8250U · 4 线程</text>
+      <rect x="272" y="186" width="150" height="24" rx="12" fill="#f8fafc" stroke="#e2e8f0"/><text x="284" y="202">内存 · 7.9 GB</text>
+      <rect x="430" y="186" width="228" height="24" rx="12" fill="#f8fafc" stroke="#e2e8f0"/><text x="442" y="202">显卡 · NVIDIA MX150（回退 CPU）</text>
+      <rect x="666" y="186" width="200" height="24" rx="12" fill="#f0fdf4" stroke="#86efac"/><text x="678" y="202" fill="#166534">● 引擎就绪 · llama.cpp b12892</text>
+    </g>
+    <rect x="48" y="224" width="904" height="64" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 5"/>
+    <circle cx="500" cy="246" r="11" fill="#dbeafe"/><path d="M500 251v-10M495 246l5-5 5 5" stroke="#2563eb" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="500" y="270" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">导入模型 · 拖入 .gguf 文件到此处，或点击选择文件</text>
+    <rect x="48" y="302" width="904" height="140" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+    <circle cx="84" cy="340" r="21" fill="url(#av)"/>
+    <text x="84" y="345" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">SM</text>
+    <text x="116" y="334" font-size="14" font-weight="700" fill="#0f172a">SmolLM2 135M Instruct</text>
+    <text x="116" y="350" font-size="10" fill="#94a3b8">SmolLM2-135M-Instruct.Q4_K_M.gguf</text>
+    <g font-size="9" font-weight="600">
+      <rect x="116" y="360" width="66" height="18" rx="9" fill="#f0fdf4" stroke="#86efac"/><text x="149" y="373" text-anchor="middle" fill="#15803d">● 运行中</text>
+      <rect x="188" y="360" width="76" height="18" rx="9" fill="#f8fafc" stroke="#e2e8f0"/><text x="226" y="373" text-anchor="middle" fill="#475569">端口 63471</text>
+      <rect x="270" y="360" width="82" height="18" rx="9" fill="#f8fafc" stroke="#e2e8f0"/><text x="311" y="373" text-anchor="middle" fill="#475569">架构 llama</text>
+      <rect x="358" y="360" width="84" height="18" rx="9" fill="#f8fafc" stroke="#e2e8f0"/><text x="400" y="373" text-anchor="middle" fill="#475569">量化 Q4_K_M</text>
+      <rect x="448" y="360" width="60" height="18" rx="9" fill="#f8fafc" stroke="#e2e8f0"/><text x="478" y="373" text-anchor="middle" fill="#475569">30 层</text>
+      <rect x="514" y="360" width="92" height="18" rx="9" fill="#f8fafc" stroke="#e2e8f0"/><text x="560" y="373" text-anchor="middle" fill="#475569">上下文 8192</text>
+      <rect x="612" y="360" width="66" height="18" rx="9" fill="#f8fafc" stroke="#e2e8f0"/><text x="645" y="373" text-anchor="middle" fill="#475569">99.9 MB</text>
+    </g>
+    <g font-size="10">
+      <rect x="700" y="318" width="56" height="26" rx="7" fill="#fff1f2" stroke="#fda4af"/><text x="728" y="335" text-anchor="middle" fill="#be123c">关闭</text>
+      <rect x="762" y="318" width="52" height="26" rx="7" fill="#f8fafc" stroke="#e2e8f0"/><text x="788" y="335" text-anchor="middle" fill="#475569">日志</text>
+      <rect x="820" y="318" width="52" height="26" rx="7" fill="#f8fafc" stroke="#e2e8f0"/><text x="846" y="335" text-anchor="middle" fill="#475569">参数</text>
+      <rect x="878" y="318" width="56" height="26" rx="7" fill="#fff1f2" stroke="#fda4af"/><text x="906" y="335" text-anchor="middle" fill="#be123c">删除</text>
+    </g>
+    <text x="116" y="406" font-size="10" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">--n-gpu-layers 0 · --ctx-size 8192 · --flash-attn auto · --cache-type-k/v f16/f16 · --batch-size 2048/512 · --parallel 1 · --threads 4</text>
+    <text x="116" y="424" font-size="10" fill="#94a3b8">参数可逐项自定义；保存后重新启动模型生效。</text>
+    <rect x="48" y="454" width="904" height="104" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="66" y="478" font-size="12" font-weight="700" fill="#0f172a">启动命令行</text>
+    <rect x="836" y="462" width="100" height="24" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="886" y="478" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">✓ 已启动</text>
+    <rect x="66" y="490" width="868" height="22" rx="6" fill="url(#term)"/>
+    <text x="76" y="505" font-size="9" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">llama-server.exe --model ...SmolLM2-135M-Instruct.Q4_K_M.gguf --host 127.0.0.1 --port 63471 --n-gpu-layers 0 --ctx-size 8192 ...</text>
+    <rect x="66" y="516" width="868" height="30" rx="6" fill="url(#term)"/>
+    <text x="76" y="528" font-size="9" fill="#86efac" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">I srv load_model: loading model '...SmolLM2-135M-Instruct.Q4_K_M.gguf'</text>
+    <text x="76" y="540" font-size="9" fill="#93c5fd" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">I srv server_on_li: listening on http://127.0.0.1:63471</text>
+  </g>
+</svg>
