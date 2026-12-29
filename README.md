@@ -103,38 +103,108 @@ DeepSeek Harness（DSH）本地模型插件：在对话框右下角的模型选�
 
 ## 安装、更新、卸载
 
-### 插件市场
+完整命令与各平台说明见 [安装与卸载](docs/安装与卸载.md)。
 
-在 DSH 的 **插件（Plugins）** 页面搜索 npm 包名 **`dsh-simple-model`**，安装后启用并重启或硬刷新页面。
+### 插件市场（推荐桌面端）
 
-### CLI
+打开 DSH 左侧 **插件（Plugins）** 页面，搜索 **`dsh-simple-model`**，安装后启用并重启应用或硬刷新页面。
 
-```console
-dsh plugin --profile <profile> add dsh-simple-model
-```
+若市场访问 npm 官方源不稳定，可以在自定义源中使用可用镜像（例如华为云 `https://mirrors.huaweicloud.com/repository/npm/`）；镜像同步可能有延迟，若安装到旧版本请改用官方 npm 源。
 
-把 `<profile>` 换成实际使用的 profile（如 `web`、`desktop`）。桌面端请使用桌面应用自带的插件管理器或 CLI。
+### npm 一键安装（npx）
 
-本地目录安装（开发时）：
+包自带 `dsh-simple-model` 命令，委托官方 DSH CLI 安装 / 卸载：
 
 ```console
-npm install
-dsh plugin --profile <profile> add <本目录绝对路径>
+npx --yes dsh-simple-model@latest install --profile desktop
+npx --yes dsh-simple-model@latest install --profile web
+npx --yes dsh-simple-model@latest uninstall --profile desktop
+npx --yes dsh-simple-model@latest status --profile desktop
 ```
+
+- `desktop` 会优先查找 Windows / macOS 桌面应用自带的 CLI；
+- `web` 需要系统 PATH 中有可用的 `dsh` CLI，或加 `--dsh-cli "<DSH CLI 路径>"` 指定；
+- 加 `--dry-run` 只打印将执行的命令，不实际修改 profile；
+- Windows 桌面端 CLI 默认位置：`%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd`；
+- macOS 桌面端 CLI 默认位置：`/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`；
+- 如果 DSH 安装在其它位置，用 `--dsh-cli` 指定，或直接使用下面的官方命令。
+
+### 官方 CLI 命令
+
+Web profile（`dsh` 在 PATH 中）：
+
+```console
+dsh plugin --profile web add dsh-simple-model
+```
+
+Windows 桌面端 PowerShell：
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add dsh-simple-model
+```
+
+macOS 桌面端（如安装在默认 Applications 目录）：
+
+```bash
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add dsh-simple-model
+```
+
+安装或更新后需要重启 DSH，或至少硬刷新页面。
 
 ### 更新
 
-重新运行相同的安装命令，或在插件管理器里检查更新；替换已加载代码后重启应用或硬刷新页面。
+```console
+npx --yes dsh-simple-model@latest install --profile desktop
+npx --yes dsh-simple-model@latest install --profile web
+# 或官方 CLI
+dsh plugin --profile web add dsh-simple-model@latest
+```
+
+Windows 桌面端：
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add dsh-simple-model@latest
+```
 
 ### 卸载
 
-在插件管理器中卸载，或执行：
-
 ```console
-dsh plugin --profile <profile> remove dsh-simple-model
+npx --yes dsh-simple-model@latest uninstall --profile desktop
+npx --yes dsh-simple-model@latest uninstall --profile web
+# 或官方 CLI
+dsh plugin --profile web remove dsh-simple-model
+```
+
+Windows 桌面端：
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop remove dsh-simple-model
 ```
 
 如需一并删除本地模型与状态数据，删除 `$DSH_HOME/simple-model`（默认 `~/.dsh/simple-model`）。
+
+### 本地源码安装（开发）
+
+```console
+git clone https://github.com/xmz1208/dsh-simple-model.git
+cd dsh-simple-model
+npm install
+npm run check
+dsh plugin --profile web add .
+```
+
+Windows 桌面端 PowerShell：
+
+```powershell
+git clone https://github.com/xmz1208/dsh-simple-model.git
+cd dsh-simple-model
+npm install
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add (Get-Location).Path
+```
+
+本地源码更新后重新执行 `npm install` 并重启应用；发布前可用 `npm pack --dry-run` 检查打包文件。
+
+## 使用指南
 
 ## 使用指南
 
@@ -204,12 +274,13 @@ npm pack --dry-run # 检查发布文件清单
 
 - 已在 Windows x64 真机完成：ModelScope 下载真实 GGUF → 自动导入 → 启动 `llama-server` → 通过插件 Adapter 实际对话 → 关闭，并确认 `llm/models-updated` 通知模型选择器刷新；
 - 客户端已通过 SSR 与 jsdom 交互测试：总览渲染、参数编辑、启动命令行、停止、下载分页、开始下载、设备跑不动拦截、分类切换、导入模型菜单入口；
-- 项目结构：`index.js` Host 入口、`client.js` 浏览器端 closure-factory 模块、`lib/` 后端模块、`locale/` 插件元数据、`test/` Node 内置测试。
+- 项目结构：`index.js` Host 入口、`client.js` 浏览器端 closure-factory 模块、`bin/` 安装 CLI、`lib/` 后端模块、`locale/` 插件元数据、`test/` Node 内置测试。
 
 详细说明见 [开发与验证](docs/开发与验证.md) 与 [常见问题](docs/常见问题.md)。
 
 ## 文档
 
+- [安装与卸载](docs/安装与卸载.md)
 - [常见问题](docs/常见问题.md)
 - [开发与验证](docs/开发与验证.md)
 

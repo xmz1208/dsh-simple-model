@@ -44,15 +44,98 @@ A DeepSeek Harness plugin for importing, downloading, configuring and running lo
 
 > Illustrations only; the actual UI follows the DSH theme and platform.
 
-## Install
+## Install, update, uninstall
 
-From the DSH **Plugins** page search for `dsh-simple-model`, or run:
+Full platform notes are in [docs/安装与卸载.md](docs/安装与卸载.md) (Chinese).
+
+### Plugin marketplace
+
+Open **Plugins** in DSH, search for **`dsh-simple-model`**, install and enable it, then restart or hard-refresh the page.
+
+### npx one-line installer
+
+The package ships a small `dsh-simple-model` CLI that delegates to the official DSH CLI:
 
 ```console
-dsh plugin --profile <profile> add dsh-simple-model
+npx --yes dsh-simple-model@latest install --profile desktop
+npx --yes dsh-simple-model@latest install --profile web
+npx --yes dsh-simple-model@latest uninstall --profile desktop
+npx --yes dsh-simple-model@latest status --profile desktop
 ```
 
-Restart or hard-refresh the page after installing.
+- `desktop` prefers the CLI bundled with the Windows / macOS desktop app;
+- `web` needs `dsh` on `PATH`, or pass `--dsh-cli "<path to DSH CLI>"`;
+- `--dry-run` prints the command without changing the profile;
+- Windows desktop CLI default: `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd`;
+- macOS desktop CLI default: `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`.
+
+### Official DSH CLI
+
+```console
+dsh plugin --profile web add dsh-simple-model
+```
+
+Windows desktop PowerShell:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add dsh-simple-model
+```
+
+macOS desktop (default Applications location):
+
+```bash
+"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" plugin --profile desktop add dsh-simple-model
+```
+
+### Update
+
+```console
+npx --yes dsh-simple-model@latest install --profile desktop
+npx --yes dsh-simple-model@latest install --profile web
+dsh plugin --profile web add dsh-simple-model@latest
+```
+
+Windows desktop PowerShell:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add dsh-simple-model@latest
+```
+
+### Uninstall
+
+```console
+npx --yes dsh-simple-model@latest uninstall --profile desktop
+npx --yes dsh-simple-model@latest uninstall --profile web
+dsh plugin --profile web remove dsh-simple-model
+```
+
+Windows desktop PowerShell:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop remove dsh-simple-model
+```
+
+To also remove local models and state, delete `$DSH_HOME/simple-model` (default `~/.dsh/simple-model`).
+
+### Local source install (development)
+
+```console
+git clone https://github.com/xmz1208/dsh-simple-model.git
+cd dsh-simple-model
+npm install
+npm run check
+dsh plugin --profile web add .
+```
+
+Windows desktop PowerShell:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add (Get-Location).Path
+```
+
+Restart or hard-refresh after installing or updating.
+
+## Auto parameters
 
 ## Auto parameters
 
