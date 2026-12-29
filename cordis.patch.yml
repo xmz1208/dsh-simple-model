@@ -1,0 +1,6 @@
+# Bundle patch for dsh-simple-model.
+# Installed through the DSH plugin manager or `dsh plugin add`; the browser half is
+# declared by package.json's dsh.client and mounted on this row.
+- insert:
+    - id: simple-model
+      name: 'dsh-simple-model'

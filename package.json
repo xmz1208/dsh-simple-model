@@ -1,0 +1,73 @@
+{
+  "name": "dsh-simple-model",
+  "version": "1.0.0",
+  "description": "Simple Model — import, download, configure and run local GGUF models with llama.cpp inside DeepSeek Harness. Adds an import entry to the model selector, a model management/download/support settings section, and a live model provider backed by llama-server.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --test test/*.test.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "llama.cpp",
+    "gguf",
+    "local-model",
+    "model-manager"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "^0.3.0-rc.5"
+  },
+  "optionalDependencies": {
+    "@cherrystudio/llama-server-win32-x64": "0.0.12892",
+    "@cherrystudio/llama-server-linux-x64": "0.0.12892",
+    "@cherrystudio/llama-server-darwin-arm64": "0.0.12892"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-model-selection"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xmz1208/dsh-simple-model.git"
+  },
+  "homepage": "https://github.com/xmz1208/dsh-simple-model#readme",
+  "bugs": {
+    "url": "https://github.com/xmz1208/dsh-simple-model/issues"
+  },
+  "author": "xmz1208",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
