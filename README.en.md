@@ -24,6 +24,15 @@ A DeepSeek Harness plugin for importing, downloading, configuring and running lo
 - Bundled llama-server runtimes for Windows x64 (Vulkan), macOS arm64 (Metal), and Linux x64 (Vulkan);
 - `llama-server` processes are stopped when the plugin unloads or Harness exits, and stale processes are cleaned on the next start.
 
+## Promo video
+
+<p align="center">
+  <a href="docs/assets/dsh-simple-model-promo.mp4">
+    <img src="docs/assets/readme/promo-poster.jpg" alt="dsh-simple-model 60-second promo video" width="820">
+  </a>
+</p>
+<p align="center"><em>▶ Watch the 60-second promo: from hours of manual setup to import, start, chat</em></p>
+
 <p align="center">
   <img src="docs/assets/readme/workflow.svg" alt="Workflow" width="820">
 </p>

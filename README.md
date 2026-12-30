@@ -24,6 +24,15 @@ DeepSeek Harness（DSH）本地模型插件：在对话框右下角的模型选�
 - 模型下载页支持 **ModelScope** 与 **Hugging Face** 搜索、分类筛选、每页 12 个卡片、详情、量化选择，点击下载前先检查设备能否跑得动；
 - 插件卸载 / Harness 关闭时自动关闭由本插件启动的 `llama-server`，异常退出后下次启动也会清理残留进程。
 
+## 宣传片
+
+<p align="center">
+  <a href="docs/assets/dsh-simple-model-promo.mp4">
+    <img src="docs/assets/readme/promo-poster.jpg" alt="dsh-simple-model 60 秒宣传片" width="820">
+  </a>
+</p>
+<p align="center"><em>▶ 点击观看 60 秒宣传片：以前折腾半天 → 现在导入、启动、对话三步搞定</em></p>
+
 <p align="center">
   <img src="docs/assets/readme/workflow.svg" alt="从 GGUF 模型到本地对话的完整流程" width="820">
 </p>
