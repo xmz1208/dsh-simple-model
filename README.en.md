@@ -24,6 +24,12 @@ A DeepSeek Harness plugin for importing, downloading, configuring and running lo
 - Bundled llama-server runtimes for Windows x64 (Vulkan), macOS arm64 (Metal), and Linux x64 (Vulkan);
 - `llama-server` processes are stopped when the plugin unloads or Harness exits, and stale processes are cleaned on the next start.
 
+## Compatibility
+
+- Supports DeepSeek Harness **`0.3.0-alpha.1` and newer** (`engines.dsh: >=0.3.0-alpha.1`).
+- Tested against every published DSH release after 0.3: `0.3.0-alpha.1`, `0.3.0-rc.1`–`rc.5`, `0.4.0-alpha.1`–`alpha.3`, `0.4.0-rc.1`–`rc.2`, and `0.4.1-alpha.1` — Host API, settings page, model start, model selector and import entry all pass. See [compatibility notes](docs/兼容性.md) (Chinese).
+- Starting with DSH 0.4, the model menu opens the model list first when no model is selected; the “Import model” entry appears in the root menu after selecting a model. The import dropzone in Settings is always available.
+
 ## Promo video
 
 <p align="center">
